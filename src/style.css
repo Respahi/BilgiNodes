@@ -1,0 +1,654 @@
+:root {
+  --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --bg-color: #1a1a20;
+  --text-color: #f7f7f7;
+  --panel-bg: rgba(255, 255, 255, 0.05);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(16px);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #1a1a20;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0.5px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 0.5px);
+  background-size: 10px 10px, 10px 10px;
+  background-position: center center, center center;
+  font-family: 'Inter', sans-serif;
+  color: #e2e2e2;
+  position: relative;
+  transition: background-color 1.5s ease, background-image 1.5s ease;
+}
+
+body.hafiz-mode {
+  background-color: #f4f6f9;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 0.5px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.15) 1px, transparent 0.5px);
+  color: #1e293b;
+}
+
+/* Hafız Modu UI Adaptasyonları */
+body.hafiz-mode .ui-container,
+body.hafiz-mode .counter-box,
+body.hafiz-mode .new-human-btn {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #1e293b;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+body.hafiz-mode .counter-label,
+body.hafiz-mode .counter-value,
+body.hafiz-mode label {
+  color: #1e293b !important;
+}
+
+body.hafiz-mode .tooltip,
+body.hafiz-mode .click-tooltip {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1e293b;
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+body.hafiz-mode .mutluluk-title {
+  color: #1e293b;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 5px rgba(59, 130, 246, 0.3);
+}
+
+body.hafiz-mode .akil-label {
+  color: rgba(30, 41, 59, 0.5);
+}
+
+body.hafiz-mode .akil-label.passed {
+  color: rgba(30, 41, 59, 0.9);
+}
+
+body.hafiz-mode .akil-label.active {
+  color: #1e293b;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 8px rgba(59, 130, 246, 0.4);
+}
+
+body.hafiz-mode .akil-label::before {
+  background: rgba(30, 41, 59, 0.2);
+}
+
+body.hafiz-mode .akil-label.passed::before {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+body.hafiz-mode .akil-label.active::before {
+  background: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+body.hafiz-mode .akil-meter-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.new-human-btn {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  background: rgba(40, 40, 50, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.new-human-btn:hover {
+  background: rgba(60, 60, 70, 0.6);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Glass UI container */
+.ui-container {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 10;
+  background: var(--panel-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 15px 25px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ── Bireysel Buton Renkleri (Koyu Mod) ── */
+#btnAddMain {
+  background: rgba(20, 184, 166, 0.2);
+  border-color: rgba(20, 184, 166, 0.4);
+}
+
+#btnAddMain:hover {
+  background: rgba(20, 184, 166, 0.35);
+  border-color: rgba(20, 184, 166, 0.6);
+  box-shadow: 0 5px 18px rgba(20, 184, 166, 0.2);
+}
+
+#btnAddSub {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+#btnAddSub:hover {
+  background: rgba(99, 102, 241, 0.35);
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 5px 18px rgba(99, 102, 241, 0.2);
+}
+
+#btnCompleteLevel10 {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+#btnCompleteLevel10:hover {
+  background: rgba(168, 85, 247, 0.35);
+  border-color: rgba(168, 85, 247, 0.6);
+  box-shadow: 0 5px 18px rgba(168, 85, 247, 0.2);
+}
+
+#btnCompleteAll {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+#btnCompleteAll:hover {
+  background: rgba(245, 158, 11, 0.35);
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 5px 18px rgba(245, 158, 11, 0.2);
+}
+
+.new-human-btn {
+  background: rgba(244, 63, 94, 0.15) !important;
+  border-color: rgba(244, 63, 94, 0.35) !important;
+}
+
+.new-human-btn:hover {
+  background: rgba(244, 63, 94, 0.3) !important;
+  border-color: rgba(244, 63, 94, 0.55) !important;
+  box-shadow: 0 5px 18px rgba(244, 63, 94, 0.15) !important;
+}
+
+/* ── Hafız Modu Buton Renkleri ── */
+body.hafiz-mode #btnAddMain {
+  background: rgba(20, 184, 166, 0.15) !important;
+  border-color: rgba(20, 184, 166, 0.35) !important;
+  color: #0f766e !important;
+}
+
+body.hafiz-mode #btnAddSub {
+  background: rgba(99, 102, 241, 0.12) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  color: #4338ca !important;
+}
+
+body.hafiz-mode #btnCompleteLevel10 {
+  background: rgba(168, 85, 247, 0.12) !important;
+  border-color: rgba(168, 85, 247, 0.3) !important;
+  color: #7c3aed !important;
+}
+
+body.hafiz-mode #btnCompleteAll {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  color: #b45309 !important;
+}
+
+body.hafiz-mode .new-human-btn {
+  background: rgba(244, 63, 94, 0.1) !important;
+  border-color: rgba(244, 63, 94, 0.3) !important;
+  color: #be123c !important;
+}
+
+body.hafiz-mode button:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Top Right Panel */
+.top-right-panel {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Counter */
+.counter-box {
+  width: 100%;
+  background: var(--panel-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 15px 25px;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Hafızlık Toggle */
+.hafizlik-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  background: rgba(255, 215, 0, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  border-radius: 16px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.15);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.3s ease;
+  user-select: none;
+  min-width: 90px;
+}
+
+.hafizlik-toggle input[type="checkbox"] {
+  display: none;
+}
+
+.hafizlik-icon {
+  font-size: 22px;
+  line-height: 1;
+  filter: grayscale(0.6) brightness(0.9);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.hafizlik-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(255, 215, 0, 0.7);
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.hafizlik-toggle:hover {
+  background: rgba(255, 215, 0, 0.16);
+  box-shadow: 0 4px 24px rgba(255, 215, 0, 0.25);
+}
+
+.hafizlik-toggle:active {
+  transform: scale(0.93);
+  box-shadow: 0 2px 10px rgba(255, 215, 0, 0.1);
+}
+
+/* Açık hali */
+.hafizlik-toggle:has(input:checked) {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: rgba(255, 215, 0, 0.7);
+  box-shadow: 0 4px 28px rgba(255, 215, 0, 0.35), 0 0 20px rgba(255, 215, 0, 0.15);
+}
+
+.hafizlik-toggle:has(input:checked) .hafizlik-icon {
+  filter: grayscale(0) brightness(1.2);
+  transform: rotate(36deg) scale(1.15);
+}
+
+.hafizlik-toggle:has(input:checked) .hafizlik-label {
+  color: rgba(255, 215, 0, 1);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Kilitli hali */
+.hafizlik-toggle:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+/* Hafız modu - light theme override */
+body.hafiz-mode .hafizlik-toggle {
+  background: rgba(218, 165, 32, 0.15) !important;
+  border-color: rgba(218, 165, 32, 0.5) !important;
+}
+
+body.hafiz-mode .hafizlik-label {
+  color: rgba(139, 90, 0, 0.9) !important;
+  text-shadow: none !important;
+}
+
+body.hafiz-mode .hafizlik-toggle:has(input:checked) .hafizlik-label {
+  color: rgba(120, 70, 0, 1) !important;
+  text-shadow: 0 0 8px rgba(218, 165, 32, 0.4) !important;
+}
+
+.counter-label {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.counter-value {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-top: 5px;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--panel-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 100;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.tooltip.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.click-tooltip {
+  position: absolute;
+  color: #fff;
+  background: rgba(50, 120, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(150, 200, 255, 0.4);
+  pointer-events: none;
+  font-size: 14px;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.2s ease;
+  z-index: 200;
+  box-shadow: 0 8px 32px rgba(50, 120, 255, 0.3);
+}
+
+.click-tooltip.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Akıl Meter Barem (Right Vertical Progress Scale) */
+.akil-meter-container {
+  position: absolute;
+  right: 60px;
+  top: 280px;
+  bottom: 100px;
+  display: flex;
+  gap: 15px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+
+
+.mutluluk-title {
+  position: fixed;
+  right: 60px;
+  top: 248px;
+  width: 193px;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 10px rgba(79, 172, 254, 1), 0 0 20px rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.akil-meter-labels {
+  position: relative;
+  width: 170px;
+  height: 100%;
+}
+
+.akil-label {
+  position: absolute;
+  left: 0;
+  margin-bottom: -9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.3);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  white-space: nowrap;
+  pointer-events: auto;
+  /* Hidden by default - revealed on hafiz */
+  opacity: 0;
+  filter: blur(6px);
+}
+
+.akil-meter-container.hafiz-expanded .akil-label {
+  opacity: 1;
+  filter: blur(0px);
+  transition: opacity 0.8s ease 1.0s, filter 0.8s ease 1.0s, color 0.4s, text-shadow 0.4s, font-size 0.4s, transform 0.4s;
+}
+
+.akil-label::before {
+  content: '';
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+  opacity: 0;
+}
+
+.akil-meter-container.hafiz-expanded .akil-label::before {
+  opacity: 1;
+  transition: opacity 0.8s ease 1.1s, all 0.4s ease;
+}
+
+.akil-label.passed {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.akil-label.passed::before {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+}
+
+.akil-label.active {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(79, 172, 254, 1), 0 0 30px rgba(255, 255, 255, 0.8);
+  font-weight: 700;
+  font-size: 15px;
+  transform: scale(1.05);
+  transform-origin: left center;
+}
+
+.akil-label.active::before {
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+  width: 20px;
+}
+
+.akil-meter-track {
+  width: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column-reverse;
+  pointer-events: auto;
+}
+
+.akil-meter-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(to top, #ff2a55 0%, #ff8c00 20%, #fbd72b 40%, #00f2fe 60%, #4facfe 80%, #b800ff 100%);
+  transition: height 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+}
+
+.akil-meter-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+}
+
+@keyframes errorShake {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-5px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.btn-error {
+  animation: errorShake 0.4s ease-in-out !important;
+  background-color: rgba(255, 50, 50, 0.6) !important;
+  border-color: rgba(255, 50, 50, 0.9) !important;
+  color: white !important;
+}
+
+body.hafiz-mode #btnAddMain.btn-error,
+body.hafiz-mode #btnAddSub.btn-error,
+body.hafiz-mode #btnCompleteLevel10.btn-error,
+body.hafiz-mode #btnCompleteAll.btn-error {
+  background-color: rgba(255, 50, 50, 0.5) !important;
+  border-color: rgba(255, 50, 50, 0.8) !important;
+  color: white !important;
+  animation: errorShake 0.4s ease-in-out !important;
+}
